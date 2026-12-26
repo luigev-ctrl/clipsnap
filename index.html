@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'">
+<title>ClipSnap: cut video clips in your browser</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>ClipSnap</h1>
+  <label class="button">Open video
+    <input id="file" type="file" accept="video/*,.mkv,.mov,.mp4,.webm,.ts">
+  </label>
+  <span id="name"></span>
+</header>
+<p id="message" role="alert" hidden></p>
+<main>
+  <p id="empty">Open a video, mark the start and end of each clip, then save it as MP4.<br>
+  Your video stays on this computer. Nothing is uploaded.</p>
+  <div id="editor" hidden>
+    <video id="video" controls playsinline></video>
+    <div class="row">
+      <button id="setStart"><kbd>I</kbd> Start here</button>
+      <input id="start" aria-label="Clip start time" size="8">
+      <button id="setEnd"><kbd>O</kbd> End here</button>
+      <input id="end" aria-label="Clip end time" size="8">
+      <button id="add"><kbd>Enter</kbd> Add clip</button>
+    </div>
+    <p class="hint">Space play or pause · ← → 5 seconds · , . small steps</p>
+    <ol id="clips"></ol>
+    <button id="saveAll" hidden>Save all clips</button>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
